@@ -86,7 +86,7 @@ func (p Pages[T]) Take(ctx context.Context, n int) ([]T, error) {
 		return nil, nil
 	}
 	p.size = min(p.size, n)
-	taken := make([]T, 0, max(p.size, 0))
+	taken := []T{}
 	for record, err := range p.All(ctx) {
 		if err != nil {
 			return taken, err

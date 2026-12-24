@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"math"
 	"net/http"
 	"net/http/httptest"
 	"slices"
@@ -231,8 +232,8 @@ func TestTakesOnlyWhatItNeeds(t *testing.T) {
 
 func TestChecksThePageSize(t *testing.T) {
 	c, _ := newStub(t).client(t)
-	for _, size := range []int{-1, 0, 501} {
-		if _, err := c.SBOMs(SBOMsFilter{}).PageSize(size).Take(t.Context(), 600); err == nil {
+	for _, size := range []int{-1, 0, 501, math.MaxInt} {
+		if _, err := c.SBOMs(SBOMsFilter{}).PageSize(size).Take(t.Context(), math.MaxInt); err == nil {
 			t.Errorf("page size %d was accepted", size)
 		}
 	}
